@@ -1,0 +1,109 @@
+/* A simple style to make the body look like a mobile app screen */
+body {
+    background-color: #f0f2f5;
+    font-family: 'Inter', sans-serif;
+}
+
+.dark body {
+    background-color: #111827;
+}
+
+.mobile-container {
+    margin: 0 auto;
+    background-color: #ffffff;
+    min-height: 100vh;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.swiper-pagination-bullet-active {
+    background-color: #f34611b9 !important;
+}
+
+.hero-swiper .swiper-pagination {
+    bottom: 10px !important;
+}
+
+.text-xxs {
+    font-size: 0.65rem;
+    /* 10.4px */
+    line-height: 1rem;
+    /* 16px */
+}
+
+/* Class to prevent body scrolling when a modal is open */
+.no-scroll {
+    overflow: hidden;
+}
+
+/* Hide scrollbar for clean look */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.expanding-clone {
+    position: fixed;
+    z-index: 99999;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 320ms cubic-bezier(.2, .8, .2, 1);
+    will-change: top, left, width, height, opacity;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    background: inherit;
+}
+
+@media (min-width: 768px) {
+    .expanding-clone {
+        border-radius: 24px;
+    }
+}
+
+
+
+:root {
+    --marquee-duration: 18s;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes marquee2 {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.marquee,
+.marquee2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    will-change: transform;
+}
+
+.marquee {
+    animation: marquee var(--marquee-duration) linear infinite;
+}
+
+.marquee2 {
+    animation: marquee2 var(--marquee-duration) linear infinite;
+}

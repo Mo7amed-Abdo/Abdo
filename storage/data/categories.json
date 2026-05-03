@@ -1,0 +1,62 @@
+{
+    "008a21cf-b87e-45cb-b378-bfe4f311722c": {
+        "name": "Electronics",
+        "slug": "electronics",
+        "icon": "cpu",
+        "description": "Electronic devices and accessories",
+        "id": "008a21cf-b87e-45cb-b378-bfe4f311722c",
+        "parent_id": null,
+        "is_active": true,
+        "sort_order": 0,
+        "created_at": "2026-03-26T17:27:30.347302Z",
+        "updated_at": "2026-03-26T17:27:30.347327Z"
+    },
+    "c2e96831-f3d5-4431-b024-faeb98139020": {
+        "name": "Fashion",
+        "slug": "fashion",
+        "icon": "shirt",
+        "description": "Clothing and fashion items",
+        "id": "c2e96831-f3d5-4431-b024-faeb98139020",
+        "parent_id": null,
+        "is_active": true,
+        "sort_order": 0,
+        "created_at": "2026-03-26T17:27:30.347491Z",
+        "updated_at": "2026-03-26T17:27:30.347549Z"
+    },
+    "4e8e3f9e-f4d8-4037-923d-a3906a044790": {
+        "name": "Home & Garden",
+        "slug": "home-garden",
+        "icon": "home",
+        "description": "Home and garden products",
+        "id": "4e8e3f9e-f4d8-4037-923d-a3906a044790",
+        "parent_id": null,
+        "is_active": true,
+        "sort_order": 0,
+        "created_at": "2026-03-26T17:27:30.347591Z",
+        "updated_at": "2026-03-26T17:27:30.347624Z"
+    },
+    "03f28b12-3277-4b61-918d-7a623a745697": {
+        "name": "Sports",
+        "slug": "sports",
+        "icon": "dumbbell",
+        "description": "Sports and fitness equipment",
+        "id": "03f28b12-3277-4b61-918d-7a623a745697",
+        "parent_id": null,
+        "is_active": true,
+        "sort_order": 0,
+        "created_at": "2026-03-26T17:27:30.347659Z",
+        "updated_at": "2026-03-26T17:27:30.347691Z"
+    },
+    "e1bb3255-53ac-4f21-9654-01533084a87a": {
+        "name": "Books",
+        "slug": "books",
+        "icon": "book-open",
+        "description": "Books and publications",
+        "id": "e1bb3255-53ac-4f21-9654-01533084a87a",
+        "parent_id": null,
+        "is_active": true,
+        "sort_order": 0,
+        "created_at": "2026-03-26T17:27:30.347725Z",
+        "updated_at": "2026-03-26T17:27:30.347755Z"
+    }
+}

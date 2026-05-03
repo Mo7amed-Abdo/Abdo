@@ -1,0 +1,28 @@
+{
+    "1aa83042-2ec8-40bb-ab24-f07603827001": {
+        "id": "1aa83042-2ec8-40bb-ab24-f07603827001",
+        "name": "Admin",
+        "email": "admin@trady.com",
+        "password": "$2y$12$7WTG\/xzs93ovaqYmaOrDfeOhJAOepPCjF8wpqXLbxndiaSodh64Mq",
+        "role": "admin",
+        "phone": null,
+        "address": null,
+        "avatar": null,
+        "is_active": true,
+        "created_at": "2026-03-26T17:27:30.346474Z",
+        "updated_at": "2026-03-26T17:27:30.347079Z"
+    },
+    "8c77d0d2-4c70-43c2-8e24-2bd50caf1cf9": {
+        "id": "8c77d0d2-4c70-43c2-8e24-2bd50caf1cf9",
+        "name": "Customer",
+        "email": "customer@trady.com",
+        "password": "$2y$12$IngBdNFDAusHfxud3pgHCeyI\/adfxYsg2Dd9ahBYfRxEkrlkv1pn6",
+        "role": "customer",
+        "phone": null,
+        "address": null,
+        "avatar": null,
+        "is_active": true,
+        "created_at": "2026-03-26T17:27:30.347106Z",
+        "updated_at": "2026-03-26T17:27:30.347124Z"
+    }
+}

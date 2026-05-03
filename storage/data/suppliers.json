@@ -1,0 +1,30 @@
+{
+    "95cd67fb-4562-4aeb-b318-2535163c3b09": {
+        "name": "Tech Factory",
+        "email": "factory@tech.com",
+        "phone": "+1234567890",
+        "address": "123 Tech Street",
+        "logo": null,
+        "description": "High-quality electronics manufacturer",
+        "type": "factory",
+        "is_verified": true,
+        "id": "95cd67fb-4562-4aeb-b318-2535163c3b09",
+        "is_active": true,
+        "created_at": "2026-03-26T17:27:30.347954Z",
+        "updated_at": "2026-03-26T17:27:30.347994Z"
+    },
+    "51eafe67-691a-4f59-8766-24e5cb07bb6e": {
+        "name": "Global Supplies",
+        "email": "contact@globalsupplies.com",
+        "phone": "+0987654321",
+        "address": "456 Supply Ave",
+        "logo": null,
+        "description": "Reliable global supplier",
+        "type": "supplier",
+        "is_verified": true,
+        "id": "51eafe67-691a-4f59-8766-24e5cb07bb6e",
+        "is_active": true,
+        "created_at": "2026-03-26T17:27:30.348030Z",
+        "updated_at": "2026-03-26T17:27:30.348061Z"
+    }
+}

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Trady</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        // Set up Tailwind dark mode
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dark body {
+            background-color: #111827;
+        }
+
+        .mobile-container {
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom styles for radio buttons */
+        .custom-radio:checked+label {
+            border-color: #F6416C;
+            background-color: #fef2f2;
+        }
+
+        .dark .custom-radio:checked+label {
+            border-color: #F6416C;
+            background-color: #4b1a23;
+        }
+
+        /* Input field base style */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #f3f4f6;
+            border: 2px solid transparent;
+            border-radius: 0.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .dark .form-input {
+            background-color: #374151;
+            color: #e5e7eb;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #F6416C;
+        }
+    </style>
+</head>
+
+<body class="flex justify-center">
+    <!-- Desktop Sidebar Navigation -->
+    <nav
+        class="hidden md:block fixed top-0 left-0 w-64 h-full bg-white shadow-xl z-50 dark:bg-gray-800 dark:border-r dark:border-gray-700">
+        <div class="flex flex-col h-full">
+            <div class="flex justify-between items-center p-4 border-b dark:border-gray-700">
+                <h1
+                    class="text-3xl pl-2 font-bold bg-gradient-to-tr from-[#FFF687] to-[#F6416C] bg-clip-text text-transparent mb-1 pt-1">
+                    Trady
+                </h1>
+            </div>
+            <div class="p-4 overflow-y-auto flex-grow">
+                <!-- Desktop Nav Links -->
+                <div class="mb-6">
+                    <h3 class="px-2 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Navigation</h3>
+                    <ul class="space-y-1">
+                        <li><a href="../index.html"
+                                class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700">
+                                <i data-lucide="home" class="w-5 h-5 mr-3"></i>Home</a></li>
+                        <li><a href="../notifications.html"
+                                class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700">
+                                <i data-lucide="bell" class="w-5 h-5 mr-3"></i>Notifications</a></li>
+                        <li><a href="../orders-page.html"
+                                class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700">
+                                <i data-lucide="clipboard-list" class="w-5 h-5 mr-3"></i>Orders</a></li>
+                        <li><a href="#"
+                                class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700">
+                                <i data-lucide="message-square" class="w-5 h-5 mr-3"></i>Messages</a></li>
+                        <li><a href="#"
+                                class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700">
+                                <i data-lucide="user" class="w-5 h-5 mr-3"></i>Account</a></li>
+                    </ul>
+                </div>
+                <!-- Settings -->
+                <div>
+                    <h3 class="px-2 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Settings</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#"
+                                class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700">
+                                <i data-lucide="languages" class="w-5 h-5 mr-3"></i>Language</a></li>
+                        <li><a href="#"
+                                class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700">
+                                <i data-lucide="wrench" class="w-5 h-5 mr-3"></i>Technical Support</a></li>
+                        <li><a href="#"
+                                class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700">
+                                <i data-lucide="shield" class="w-5 h-5 mr-3"></i>Privacy and Policies</a></li>
+                        <li class="flex items-center justify-between p-2 text-gray-700 dark:text-gray-200">
+                            <div class="flex items-center"><i data-lucide="moon" class="w-5 h-5 mr-3"></i>Dark Mode
+                            </div>
+                            <label for="dark-mode-toggle" class="inline-flex relative items-center cursor-pointer">
+                                <input type="checkbox" value="" id="dark-mode-toggle" class="sr-only peer">
+                                <div
+                                    class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-rose-400">
+                                </div>
+                            </label>
+                        </li>
+                        <li><a href="#"
+                                class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700">
+                                <i data-lucide="undo-2" class="w-5 h-5 mr-3"></i>Return an Order</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-container w-full max-w-[420px] md:ml-[28%] md:max-w-[60%] relative pb-24 dark:bg-gray-900">
+
+        <!-- Header Section -->
+        <header
+            class="flex items-center justify-between p-4 bg-white border-b md:rounded-b-3xl border-gray-200 sticky top-0 z-20 dark:bg-gray-800 dark:border-gray-700">
+            <a href="cart-page.html"><i data-lucide="arrow-left"
+                    class="w-6 h-6 text-gray-700 dark:text-gray-300"></i></a>
+            <h1 class="text-xl font-bold text-gray-800 dark:text-white">Checkout</h1>
+            <div class="w-6 h-6"></div> <!-- Placeholder for alignment -->
+        </header>
+
+        <main class="p-4">
+            <!-- Shipping Address -->
+            <section class="mb-6">
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-white mb-3">Shipping Address</h2>
+                <div class="space-y-3">
+                    <input type="text" placeholder="Full Name" class="form-input">
+                    <input type="text" placeholder="Address Line 1" class="form-input">
+                    <input type="text" placeholder="City" class="form-input">
+                    <div class="flex gap-3">
+                        <input type="text" placeholder="State / Province" class="form-input">
+                        <input type="text" placeholder="Postal Code" class="form-input">
+                    </div>
+                    <input type="tel" placeholder="Phone Number" class="form-input">
+                </div>
+            </section>
+
+            <!-- Delivery Method -->
+            <section class="mb-6">
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-white mb-3">Delivery Method</h2>
+                <div class="space-y-3">
+                    <div class="relative">
+                        <input type="radio" id="standard-delivery" name="delivery-method" value="20"
+                            class="custom-radio sr-only" checked>
+                        <label for="standard-delivery"
+                            class="flex justify-between items-center p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer transition">
+                            <div>
+                                <p class="font-semibold dark:text-white">Standard Delivery</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">5-7 business days</p>
+                            </div>
+                            <span class="font-bold dark:text-white">$20.00</span>
+                        </label>
+                    </div>
+                    <div class="relative">
+                        <input type="radio" id="express-delivery" name="delivery-method" value="50"
+                            class="custom-radio sr-only">
+                        <label for="express-delivery"
+                            class="flex justify-between items-center p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer transition">
+                            <div>
+                                <p class="font-semibold dark:text-white">Express Delivery</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">1-2 business days</p>
+                            </div>
+                            <span class="font-bold dark:text-white">$50.00</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Method -->
+            <section class="mb-6">
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-white mb-3">Payment Method</h2>
+                <div class="space-y-3">
+                    <div class="relative">
+                        <input type="radio" id="credit-card" name="payment-method" value="card"
+                            class="custom-radio sr-only" checked>
+                        <label for="credit-card"
+                            class="flex items-center p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer transition">
+                            <i data-lucide="credit-card" class="w-6 h-6 mr-3 text-gray-600 dark:text-gray-300"></i>
+                            <span class="font-semibold dark:text-white">Credit Card</span>
+                        </label>
+                    </div>
+                    <div id="credit-card-details" class="space-y-3 pl-2 pt-2">
+                        <input type="text" placeholder="Card Number" class="form-input">
+                        <div class="flex gap-3">
+                            <input type="text" placeholder="MM / YY" class="form-input">
+                            <input type="text" placeholder="CVC" class="form-input">
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <input type="radio" id="online-wallet" name="payment-method" value="wallet"
+                            class="custom-radio sr-only">
+                        <label for="online-wallet"
+                            class="flex items-center p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer transition">
+                            <i data-lucide="wallet" class="w-6 h-6 mr-3 text-gray-600 dark:text-gray-300"></i>
+                            <span class="font-semibold dark:text-white">Online Wallets</span>
+                        </label>
+                    </div>
+                    <div id="online-wallet-details" class="hidden space-y-3 pl-2 pt-2">
+                        <button
+                            class="w-full flex items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg hover:border-rose-400 dark:hover:border-rose-400 transition">
+                            <img src="imgs/Vodafone-Icon-Vector.jpg" class="w-16 h-16 mr-4" alt="">
+                            <span class="font-semibold dark:text-white">Vodafone Cash</span>
+                        </button>
+                        <button
+                            class="w-full flex items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg hover:border-rose-400 dark:hover:border-rose-400 transition">
+                            <img src="imgs/etis.png" class="w-16 h-16 mr-4" alt="">
+                            <span class="font-semibold dark:text-white">Etisalat Cash</span>
+                        </button>
+                        <button
+                            class="w-full flex items-center p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg hover:border-rose-400 dark:hover:border-rose-400 transition">
+                            <img src="imgs/fawry1.png" class="w-16 h-10 mr-4" alt="">
+                            <span class="font-semibold dark:text-white">Fawry</span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input type="radio" id="cash-on-delivery" name="payment-method" value="cod"
+                            class="custom-radio sr-only">
+                        <label for="cash-on-delivery"
+                            class="flex items-center p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer transition">
+                            <i data-lucide="dollar-sign" class="w-6 h-6 mr-3 text-gray-600 dark:text-gray-300"></i>
+                            <span class="font-semibold dark:text-white">Cash on Delivery</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Order Summary -->
+            <section class="mt-8 p-4 bg-gray-100 dark:bg-gray-800 rounded-xl">
+                <h3 class="text-lg font-semibold mb-3 dark:text-white">Order Summary</h3>
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600 dark:text-gray-400">Subtotal</span>
+                        <span id="subtotal-amount" class="font-medium text-gray-800 dark:text-white">$450.00</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600 dark:text-gray-400">Points Discount</span>
+                        <span id="points-discount" class="font-medium text-green-500">-$25.00</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600 dark:text-gray-400">Shipping</span>
+                        <span id="shipping-amount" class="font-medium text-gray-800 dark:text-white">$20.00</span>
+                    </div>
+                    <div
+                        class="flex justify-between items-center font-bold text-lg border-t border-gray-300 dark:border-gray-600 pt-2 mt-2">
+                        <span class="text-gray-800 dark:text-white">Total</span>
+                        <span id="total-amount" class="text-rose-500">$445.00</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Fixed Place order Button -->
+        <footer
+            class="fixed bottom-0 left-0 right-0 w-full max-w-[420px] md:ml-[28%] md:max-w-[60%] mx-auto p-4 bg-white border-t rounded-t-3xl border-gray-200 z-10 dark:bg-gray-900 dark:border-gray-700">
+            <div class="flex justify-center">
+                <button id="place-order-btn"
+                    class="w-full py-3 text-lg max-w-[420px] font-bold text-white bg-gradient-to-r from-[#F6416C] from-0% via-orange-200 via-50% to-[#F6416C] to-100% rounded-full">
+                    Place order
+                </button>
+            </div>
+        </footer>
+
+        <!-- Success Modal -->
+        <div id="success-modal"
+            class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full max-w-sm p-8 text-center">
+                <div
+                    class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full mx-auto flex items-center justify-center mb-4">
+                    <i data-lucide="check" class="w-10 h-10 text-green-500"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-2">Order Placed!</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Your order has been placed successfully. Thank you for
+                    shopping with Trady!</p>
+                <a href="index.html"
+                    class="w-full inline-block py-3 text-lg font-bold text-white bg-gradient-to-r from-[#F6416C] to-orange-400 rounded-full">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Logic
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const html = document.documentElement;
+
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            html.classList.add('dark');
+            darkModeToggle.checked = true;
+        }
+
+        darkModeToggle.addEventListener('change', () => {
+            if (darkModeToggle.checked) {
+                html.classList.add('dark');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                html.classList.remove('dark');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- Interactivity Logic ---
+        const subtotal = 450.00;
+        const pointsDiscount = 25.00;
+
+        const shippingAmountEl = document.getElementById('shipping-amount');
+        const totalAmountEl = document.getElementById('total-amount');
+        const deliveryRadios = document.querySelectorAll('input[name="delivery-method"]');
+        const paymentRadios = document.querySelectorAll('input[name="payment-method"]');
+        const creditCardDetails = document.getElementById('credit-card-details');
+        const onlineWalletDetails = document.getElementById('online-wallet-details');
+        const placeOrderBtn = document.getElementById('place-order-btn');
+        const successModal = document.getElementById('success-modal');
+
+        function updateTotals() {
+            const selectedDelivery = document.querySelector('input[name="delivery-method"]:checked');
+            const shippingCost = parseFloat(selectedDelivery.value);
+
+            shippingAmountEl.textContent = `$${shippingCost.toFixed(2)}`;
+
+            const total = subtotal - pointsDiscount + shippingCost;
+            totalAmountEl.textContent = `$${total.toFixed(2)}`;
+        }
+
+        deliveryRadios.forEach(radio => radio.addEventListener('change', updateTotals));
+
+        paymentRadios.forEach(radio => radio.addEventListener('change', () => {
+            creditCardDetails.style.display = 'none';
+            onlineWalletDetails.style.display = 'none';
+
+            if (radio.value === 'card') {
+                creditCardDetails.style.display = 'block';
+            } else if (radio.value === 'wallet') {
+                onlineWalletDetails.style.display = 'block';
+            }
+        }));
+
+        placeOrderBtn.addEventListener('click', () => {
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+        });
+
+        // Initial call to set values
+        updateTotals();
+    </script>
+</body>
+
+</html>

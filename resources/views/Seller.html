@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - Trady</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #718096;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+        
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-content {
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Added style for the remove button */
+        .price-tier-row {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 font-sans">
+
+    <div class="flex h-screen">
+        <aside class="w-64 bg-white dark:bg-gray-800 shadow-lg flex flex-col transition-all duration-300">
+            <div class="flex items-center justify-center p-4 border-b dark:border-gray-700">
+                <h1 class="text-3xl font-bold bg-gradient-to-tr from-[#FFF687] to-[#F6416C] bg-clip-text text-transparent">
+                    Trady Seller
+                </h1>
+            </div>
+            <nav class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+                <a href="#" class="nav-link active flex items-center p-3 text-white bg-gradient-to-r from-rose-400 to-orange-300 rounded-lg" data-page="dashboard-page">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 ml-3"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-gray-700 hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-700 rounded-lg" data-page="products-page">
+                    <i data-lucide="package" class="w-5 h-5 ml-3"></i>
+                    <span>المنتجات</span>
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-gray-700 hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-700 rounded-lg" data-page="orders-page">
+                    <i data-lucide="clipboard-list" class="w-5 h-5 ml-3"></i>
+                    <span>الاوردرات</span>
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-gray-700 hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-700 rounded-lg" data-page="earnings-page">
+                    <i data-lucide="wallet" class="w-5 h-5 ml-3"></i>
+                    <span>الأرباح</span>
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-gray-700 hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-700 rounded-lg" data-page="settings-page">
+                    <i data-lucide="store" class="w-5 h-5 ml-3"></i>
+                    <span>إعدادات المتجر</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t dark:border-gray-700">
+                <div class="flex items-center justify-between p-2 text-gray-700 dark:text-gray-200">
+                    <div class="flex items-center">
+                        <i data-lucide="moon" class="w-5 h-5 ml-3 text-gray-500 dark:text-gray-400"></i>Dark Mode
+                    </div>
+                    <label for="dark-mode-toggle" class="inline-flex relative items-center cursor-pointer">
+                        <input type="checkbox" value="" id="dark-mode-toggle" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-rose-400"></div>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-6 md:p-8 overflow-y-auto">
+            
+            <div id="dashboard-page" class="page-content">
+                <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">لوحة التحكم</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg flex items-center">
+                        <div class="bg-green-100 dark:bg-green-500/20 p-4 rounded-full">
+                            <i data-lucide="wallet" class="w-8 h-8 text-green-500"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-gray-500 dark:text-gray-400">إجمالي الأرباح</p>
+                            <p class="text-2xl font-bold text-gray-800 dark:text-white">12,500 ج.م</p>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg flex items-center">
+                        <div class="bg-blue-100 dark:bg-blue-500/20 p-4 rounded-full">
+                            <i data-lucide="shopping-cart" class="w-8 h-8 text-blue-500"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-gray-500 dark:text-gray-400">اوردرات جديدة</p>
+                            <p class="text-2xl font-bold text-gray-800 dark:text-white">15</p>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg flex items-center">
+                        <div class="bg-orange-100 dark:bg-orange-500/20 p-4 rounded-full">
+                           <i data-lucide="package" class="w-8 h-8 text-orange-500"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-gray-500 dark:text-gray-400">إجمالي المنتجات</p>
+                            <p class="text-2xl font-bold text-gray-800 dark:text-white">82</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
+                    <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">ملخص المبيعات</h2>
+                        <div class="h-80 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-500 dark:text-gray-400">سيتم إضافة رسم بياني للمبيعات قريباً</p>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">المنتجات الأكثر تفاعلاً</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800 dark:text-white">سماعة لاسلكية</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">#P501</p>
+                                </div>
+                                <div class="flex items-center space-x-2 space-x-reverse text-sm">
+                                    <span class="flex items-center text-gray-700 dark:text-gray-300"><i data-lucide="heart" class="w-4 h-4 ml-1 text-red-500"></i> 76</span>
+                                    <span class="flex items-center text-gray-700 dark:text-gray-300"><i data-lucide="message-circle" class="w-4 h-4 ml-1 text-blue-500"></i> 1.1K</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800 dark:text-white">منتج آخر</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">#P502</p>
+                                </div>
+                                <div class="flex items-center space-x-2 space-x-reverse text-sm">
+                                    <span class="flex items-center text-gray-700 dark:text-gray-300"><i data-lucide="heart" class="w-4 h-4 ml-1 text-red-500"></i> 52</span>
+                                    <span class="flex items-center text-gray-700 dark:text-gray-300"><i data-lucide="message-circle" class="w-4 h-4 ml-1 text-blue-500"></i> 800</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800 dark:text-white">تي شيرت</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">#P503</p>
+                                </div>
+                                <div class="flex items-center space-x-2 space-x-reverse text-sm">
+                                    <span class="flex items-center text-gray-700 dark:text-gray-300"><i data-lucide="heart" class="w-4 h-4 ml-1 text-red-500"></i> 45</span>
+                                    <span class="flex items-center text-gray-700 dark:text-gray-300"><i data-lucide="message-circle" class="w-4 h-4 ml-1 text-blue-500"></i> 610</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="products-page" class="page-content hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h1 class="text-3xl font-bold text-gray-800 dark:text-white">المنتجات</h1>
+                    <button id="add-product-btn" class="flex items-center p-3 bg-rose-500 text-white rounded-lg hover:bg-rose-600 font-semibold shadow-md transition">
+                        <i data-lucide="plus" class="w-5 h-5 ml-2"></i>
+                        إضافة منتج جديد
+                    </button>
+                </div>
+                <div class="mb-4 relative">
+                    <input type="text" id="product-search" placeholder="ابحث عن منتج بالاسم, الكود..." class="w-full p-3 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                        <i data-lucide="search" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">صورة</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">كود</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">الاسم</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">السعر الأساسي</th> <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">المخزون</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">الإحصائيات</th> <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body" class="divide-y divide-gray-200 dark:divide-gray-700">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                    <td class="p-4"><img src="https://placehold.co/64x64/f6416c/fff?text=P1" alt="Product" class="w-16 h-16 rounded-md object-cover"></td>
+                                    <td class="p-4 text-gray-800 dark:text-gray-200">#P501</td>
+                                    <td class="p-4 text-gray-800 dark:text-gray-200 font-medium">سماعة لاسلكية</td>
+                                    <td class="p-4 text-gray-800 dark:text-gray-200">450 ج.م</td> <td class="p-4 text-gray-800 dark:text-gray-200">50</td>
+                                    <td class="p-4 text-gray-800 dark:text-gray-200">
+                                        <div class="flex items-center space-x-3 space-x-reverse">
+                                            <span class="flex items-center text-sm" title="Likes"><i data-lucide="heart" class="w-4 h-4 ml-1 text-red-500"></i> 76</span>
+                                            <span class="flex items-center text-sm" title="Comments"><i data-lucide="message-circle" class="w-4 h-4 ml-1 text-blue-500"></i> 1.1K</span>
+                                            <span class="flex items-center text-sm" title="Shares"><i data-lucide="share-2" class="w-4 h-4 ml-1 text-green-500"></i> 9.2K</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 space-x-2 space-x-reverse">
+                                        <button class="edit-product-btn text-blue-500 hover:text-blue-700 transition"><i data-lucide="edit-2" class="w-5 h-5"></i></button>
+                                        <button class="delete-product-btn text-red-500 hover:text-red-700 transition"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="orders-page" class="page-content hidden">
+                <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">الاوردرات</h1>
+                <div class="mb-4 relative">
+                    <input type="text" id="order-search" placeholder="ابحث بكود الاوردر, اسم العميل..." class="w-full p-3 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                        <i data-lucide="search" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">كود الاوردر</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">العميل</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">التاريخ</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">الحالة</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">الإجمالي</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-table-body" class="divide-y divide-gray-200 dark:divide-gray-700">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                    <td class="p-4 text-gray-800 dark:text-gray-200">#ORD-988</td>
+                                    <td class="p-4 text-gray-800 dark:text-gray-200 font-medium">فاطمة علي</td>
+                                    <td class="p-4 text-gray-800 dark:text-gray-200">2023-10-26</td>
+                                    <td class="p-4">
+                                        <select class="order-status w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-yellow-800 dark:text-yellow-300 font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400">
+                                            <option value="pending" selected>قيد التنفيذ</option>
+                                            <option value="shipped">تم الشحن</option>
+                                            <option value="delivered">تم التوصيل</option>
+                                            <option value="cancelled">ملغي</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-4 text-gray-800 dark:text-gray-200 font-bold">850 ج.م</td>
+                                    <td class="p-4">
+                                        <button class="view-order-btn text-gray-500 hover:text-blue-700 transition"><i data-lucide="eye" class="w-5 h-5"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="earnings-page" class="page-content hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h1 class="text-3xl font-bold text-gray-800 dark:text-white">الأرباح</h1>
+                    <button id="withdrawal-btn" class="flex items-center p-3 bg-green-500 text-white rounded-lg hover:bg-green-600 font-semibold shadow-md transition">
+                        <i data-lucide="dollar-sign" class="w-5 h-5 ml-2"></i>
+                        طلب سحب رصيد
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <p class="text-gray-500 dark:text-gray-400 mb-2">الرصيد المتاح للسحب</p>
+                        <p class="text-4xl font-bold text-green-600 dark:text-green-400">7,200.00 ج.م</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <p class="text-gray-500 dark:text-gray-400 mb-2">الرصيد المعلق</p>
+                        <p class="text-4xl font-bold text-gray-800 dark:text-white">1,500.00 ج.م</p>
+                    </div>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white mt-8 mb-4">سجل المعاملات</h2>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">التاريخ</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">الوصف</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">الحالة</th>
+                                    <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                    <td class="p-4 text-gray-800 dark:text-gray-200">2023-10-25</td>
+                                    <td class="p-4 text-gray-800 dark:text-gray-200 font-medium">أرباح من اوردر #ORD-987</td>
+                                    <td class="p-4"><span class="px-3 py-1 text-sm font-semibold text-green-800 bg-green-100 dark:bg-green-500/20 dark:text-green-300 rounded-full">مكتمل</span></td>
+                                    <td class="p-4 text-green-600 dark:text-green-400 font-bold">+120.00 ج.م</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                    <td class="p-4 text-gray-800 dark:text-gray-200">2023-10-20</td>
+                                    <td class="p-4 text-gray-800 dark:text-gray-200 font-medium">عملية سحب</td>
+                                    <td class="p-4"><span class="px-3 py-1 text-sm font-semibold text-blue-800 bg-blue-100 dark:bg-blue-500/20 dark:text-blue-300 rounded-full">تمت بنجاح</span></td>
+                                    <td class="p-4 text-red-600 dark:text-red-400 font-bold">-5000.00 ج.م</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings-page" class="page-content hidden">
+                <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">إعدادات المتجر</h1>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 md:p-8">
+                    <form id="settings-form" class="space-y-6">
+                        <div>
+                            <label for="store-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">اسم المتجر</label>
+                            <input type="text" id="store-name" value="متجر الأمل" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                        </div>
+                        <div>
+                            <label for="store-description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">وصف المتجر</label>
+                            <textarea id="store-description" rows="4" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">وصف مختصر لمتجرك يظهر للعملاء...</textarea>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="store-logo" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">شعار المتجر (Logo)</label>
+                                <input type="file" id="store-logo" class="w-full text-sm text-gray-500 dark:text-gray-400
+                                    file:ml-4 file:py-2 file:px-4
+                                    file:rounded-lg file:border-0
+                                    file:text-sm file:font-semibold
+                                    file:bg-rose-100 file:text-rose-600
+                                    dark:file:bg-gray-700 dark:file:text-rose-400
+                                    hover:file:bg-rose-200 dark:hover:file:bg-gray-600 cursor-pointer">
+                            </div>
+                            <div>
+                                <label for="store-banner" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">غلاف المتجر (Banner)</label>
+                                <input type="file" id="store-banner" class="w-full text-sm text-gray-500 dark:text-gray-400
+                                    file:ml-4 file:py-2 file:px-4
+                                    file:rounded-lg file:border-0
+                                    file:text-sm file:font-semibold
+                                    file:bg-rose-100 file:text-rose-600
+                                    dark:file:bg-gray-700 dark:file:text-rose-400
+                                    hover:file:bg-rose-200 dark:hover:file:bg-gray-600 cursor-pointer">
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-gray-200 dark:border-gray-700 pt-6 text-left">
+                            <button type="submit" class="p-3 px-6 bg-rose-500 text-white rounded-lg hover:bg-rose-600 font-semibold shadow-md transition">
+                                حفظ التغييرات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="product-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="modal-content bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center p-6 border-b dark:border-gray-700">
+                <h2 id="product-modal-title" class="text-2xl font-bold text-gray-800 dark:text-white">إضافة منتج جديد</h2>
+                <button id="close-product-modal" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form id="product-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">اسم المنتج</label>
+                    <input type="text" id="product-name" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">السعر الأساسي (ج.م)</label>
+                        <input type="number" id="product-base-price" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400" placeholder="السعر قبل أول شريحة">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">المخزون</label>
+                        <input type="number" id="product-stock" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">الوصف</label>
+                    <textarea id="product-description" rows="3" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">صورة المنتج</label>
+                    <input type="file" id="product-image" accept="image/*" class="w-full text-sm text-gray-500 dark:text-gray-400
+                        file:ml-4 file:py-2 file:px-4
+                        file:rounded-lg file:border-0
+                        file:text-sm file:font-semibold
+                        file:bg-rose-100 file:text-rose-600
+                        dark:file:bg-gray-700 dark:file:text-rose-400
+                        hover:file:bg-rose-200 dark:hover:file:bg-gray-600 cursor-pointer">
+                </div>
+
+                <div class="border-t dark:border-gray-700 pt-4">
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="text-lg font-semibold text-gray-800 dark:text-white">شرائح الأسعار (حسب الكمية)</label>
+                        <button type="button" id="add-tier-btn" class="flex items-center text-sm p-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+                            <i data-lucide="plus" class="w-4 h-4 ml-1"></i>
+                            إضافة شريحة
+                        </button>
+                    </div>
+                    <div id="price-tiers-container" class="space-y-3">
+                        <p id="no-tiers-text" class="text-sm text-gray-500 dark:text-gray-400">لا توجد شرائح أسعار. سيتم استخدام السعر الأساسي للجميع.</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-3 space-x-reverse pt-4 border-t dark:border-gray-700 mt-4">
+                    <button type="button" id="cancel-product" class="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 font-semibold transition">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-rose-500 text-white rounded-lg hover:bg-rose-600 font-semibold transition">
+                        حفظ المنتج
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="modal-content bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex items-center justify-center w-16 h-16 mx-auto bg-red-100 dark:bg-red-500/20 rounded-full mb-4">
+                    <i data-lucide="alert-triangle" class="w-8 h-8 text-red-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white text-center mb-2">تأكيد الحذف</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-center mb-6">هل أنت متأكد من حذف هذا المنتج؟ لا يمكن التراجع عن هذا الإجراء.</p>
+                <div class="flex justify-center space-x-3 space-x-reverse">
+                    <button id="cancel-delete" class="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 font-semibold transition">
+                        إلغاء
+                    </button>
+                    <button id="confirm-delete" class="px-6 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 font-semibold transition">
+                        حذف
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="order-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="modal-content bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center p-6 border-b dark:border-gray-700">
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">تفاصيل الاوردر #ORD-988</h2>
+                <button id="close-order-modal" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">اسم العميل</p>
+                        <p class="font-semibold text-gray-800 dark:text-white">فاطمة علي</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">تاريخ الطلب</p>
+                        <p class="font-semibold text-gray-800 dark:text-white">2023-10-26</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">رقم الهاتف</p>
+                        <p class="font-semibold text-gray-800 dark:text-white">+20 123 456 7890</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">الحالة</p>
+                        <span class="inline-block px-3 py-1 text-sm font-semibold text-yellow-800 bg-yellow-100 dark:bg-yellow-500/20 dark:text-yellow-300 rounded-full">قيد التنفيذ</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">عنوان التوصيل</p>
+                    <p class="font-semibold text-gray-800 dark:text-white">15 شارع الجمهورية، القاهرة، مصر</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-3">المنتجات</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <div class="flex items-center space-x-4 space-x-reverse">
+                                <img src="https://placehold.co/60x60/f6416c/fff?text=P1" alt="Product" class="w-12 h-12 rounded-md">
+                                <div>
+                                    <p class="font-medium text-gray-800 dark:text-white">سماعة لاسلكية</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">الكمية: 2</p>
+                                </div>
+                            </div>
+                            <p class="font-bold text-gray-800 dark:text-white">900 ج.م</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t dark:border-gray-700 pt-4">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600 dark:text-gray-400">المجموع الفرعي</span>
+                        <span class="font-semibold text-gray-800 dark:text-white">900 ج.م</span>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600 dark:text-gray-400">الشحن</span>
+                        <span class="font-semibold text-gray-800 dark:text-white">50 ج.م</span>
+                    </div>
+                    <div class="flex justify-between text-lg font-bold border-t dark:border-gray-700 pt-2 mt-2">
+                        <span class="text-gray-800 dark:text-white">الإجمالي</span>
+                        <span class="text-rose-500">950 ج.م</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="withdrawal-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="modal-content bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-lg w-full">
+            <div class="flex justify-between items-center p-6 border-b dark:border-gray-700">
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">طلب سحب رصيد</h2>
+                <button id="close-withdrawal-modal" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form id="withdrawal-form" class="p-6 space-y-4">
+                <div class="bg-green-50 dark:bg-green-500/10 p-4 rounded-lg mb-4">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">الرصيد المتاح للسحب</p>
+                    <p class="text-2xl font-bold text-green-600 dark:text-green-400">7,200.00 ج.م</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">المبلغ المراد سحبه</label>
+                    <input type="number" id="withdrawal-amount" max="7200" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">طريقة السحب</label>
+                    <select id="withdrawal-method" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400">
+                        <option value="">اختر طريقة السحب</option>
+                        <option value="bank">تحويل بنكي</option>
+                        <option value="vodafone">فودافون كاش</option>
+                        <option value="wallet">محفظة إلكترونية</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">رقم الحساب / المحفظة</label>
+                    <input type="text" id="withdrawal-account" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400">
+                </div>
+                <div class="flex justify-end space-x-3 space-x-reverse pt-4">
+                    <button type="button" id="cancel-withdrawal" class="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 font-semibold transition">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 font-semibold transition">
+                        تأكيد الطلب
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="success-toast" class="fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg hidden items-center space-x-3 space-x-reverse z-50">
+        <i data-lucide="check-circle" class="w-6 h-6"></i>
+        <span id="toast-message">تمت العملية بنجاح!</span>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Dark Mode
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const html = document.documentElement;
+
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            html.classList.add('dark');
+            darkModeToggle.checked = true;
+        }
+
+        darkModeToggle.addEventListener('change', () => {
+            if (darkModeToggle.checked) {
+                html.classList.add('dark');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                html.classList.remove('dark');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        // Page Switching
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page-content');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+
+                navLinks.forEach(navLink => {
+                    navLink.classList.remove('active', 'bg-gradient-to-r', 'from-rose-400', 'to-orange-300', 'text-white');
+                    navLink.classList.add('text-gray-700', 'hover:bg-gray-200', 'dark:text-gray-200', 'dark:hover:bg-gray-700');
+                });
+                link.classList.add('active', 'bg-gradient-to-r', 'from-rose-400', 'to-orange-300', 'text-white');
+                link.classList.remove('text-gray-700', 'hover:bg-gray-200', 'dark:text-gray-200', 'dark:hover:bg-gray-700');
+                
+                pages.forEach(page => {
+                    if (page.id === pageId) {
+                        page.classList.remove('hidden');
+                    } else {
+                        page.classList.add('hidden');
+                    }
+                });
+
+                lucide.createIcons();
+            });
+        });
+
+        // Search Functionality
+        const setupTableSearch = (inputId, tableBodyId) => {
+            const searchInput = document.getElementById(inputId);
+            if (!searchInput) return; 
+            const tableBody = document.getElementById(tableBodyId);
+            const tableRows = tableBody.getElementsByTagName('tr');
+
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+
+                for (let i = 0; i < tableRows.length; i++) {
+                    const row = tableRows[i];
+                    const rowText = row.textContent.toLowerCase();
+                    
+                    if (rowText.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        };
+        
+        setupTableSearch('product-search', 'product-table-body');
+        setupTableSearch('order-search', 'order-table-body');
+
+        // Modal Functions
+        const showModal = (modalId) => {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons(); // Ensure new icons are rendered
+        };
+
+        const hideModal = (modalId) => {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        const showToast = (message) => {
+            const toast = document.getElementById('success-toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        };
+
+        // Product Modal
+        const productModal = document.getElementById('product-modal');
+        const productForm = document.getElementById('product-form');
+        const tiersContainer = document.getElementById('price-tiers-container');
+        const noTiersText = document.getElementById('no-tiers-text');
+
+        const openProductModal = () => {
+            productForm.reset();
+            // Clear any existing dynamic tiers
+            tiersContainer.innerHTML = '';
+            tiersContainer.appendChild(noTiersText); // Show the default text
+            noTiersText.classList.remove('hidden');
+            showModal('product-modal');
+        };
+
+        document.getElementById('add-product-btn').addEventListener('click', () => {
+            document.getElementById('product-modal-title').textContent = 'إضافة منتج جديد';
+            openProductModal();
+        });
+
+        document.getElementById('close-product-modal').addEventListener('click', () => {
+            hideModal('product-modal');
+        });
+
+        document.getElementById('cancel-product').addEventListener('click', () => {
+            hideModal('product-modal');
+        });
+
+        productForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Logic to save product (including tiers) would go here
+            hideModal('product-modal');
+            showToast('تم حفظ المنتج بنجاح!');
+        });
+
+        // Edit Product
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.edit-product-btn')) {
+                document.getElementById('product-modal-title').textContent = 'تعديل المنتج';
+                openProductModal();
+                // In a real app, you'd fetch and populate the form with existing data here
+                // For demo, we'll just open the modal
+            }
+        });
+
+        // --- NEW: Price Tier Management ---
+        document.getElementById('add-tier-btn').addEventListener('click', () => {
+            noTiersText.classList.add('hidden'); // Hide the "no tiers" message
+            
+            const tierRow = document.createElement('div');
+            tierRow.className = 'grid grid-cols-4 gap-3 items-end price-tier-row';
+            tierRow.innerHTML = `
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">من كمية</label>
+                    <input type="number" min="1" required class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200" placeholder="e.g., 100">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">إلى كمية</label>
+                    <input type="number" min="1" required class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200" placeholder="e.g., 500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">السعر (ج.م)</label>
+                    <input type="number" min="0" required class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200" placeholder="e.g., 400">
+                </div>
+                <button type="button" class="remove-tier-btn text-red-500 hover:text-red-700 transition">
+                    <i data-lucide="x-circle" class="w-5 h-5"></i>
+                </button>
+            `;
+            tiersContainer.appendChild(tierRow);
+            lucide.createIcons(); // Create icon for the new remove button
+        });
+
+        // Delegated event listener for removing tiers
+        tiersContainer.addEventListener('click', (e) => {
+            const removeBtn = e.target.closest('.remove-tier-btn');
+            if (removeBtn) {
+                removeBtn.parentElement.remove(); // Remove the entire tier row
+                if (tiersContainer.childElementCount === 1) { // Only the 'noTiersText' remains
+                    noTiersText.classList.remove('hidden');
+                }
+            }
+        });
+
+        // Delete Product
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.delete-product-btn')) {
+                showModal('delete-modal');
+            }
+        });
+
+        document.getElementById('cancel-delete').addEventListener('click', () => {
+            hideModal('delete-modal');
+        });
+
+        document.getElementById('confirm-delete').addEventListener('click', () => {
+            hideModal('delete-modal');
+            showToast('تم حذف المنتج بنجاح!');
+        });
+
+        // View Order
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.view-order-btn')) {
+                showModal('order-modal');
+            }
+        });
+        
+        document.getElementById('close-order-modal').addEventListener('click', () => {
+            hideModal('order-modal');
+        });
+
+        // Order Status Change
+        document.addEventListener('change', (e) => {
+            if (e.target.classList.contains('order-status')) {
+                const statusMap = {
+                    'pending': { text: 'قيد التنفيذ', color: 'text-yellow-800 dark:text-yellow-300' },
+                    'shipped': { text: 'تم الشحن', color: 'text-blue-800 dark:text-blue-300' },
+                    'delivered': { text: 'تم التوصيل', color: 'text-green-800 dark:text-green-300' },
+                    'cancelled': { text: 'ملغي', color: 'text-red-800 dark:text-red-300' }
+                };
+                const status = statusMap[e.target.value];
+                e.target.className = `order-status w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 ${status.color} font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400`;
+                showToast('تم تحديث حالة الاوردر!');
+            }
+        });
+
+        // Withdrawal Modal
+        document.getElementById('withdrawal-btn').addEventListener('click', () => {
+            showModal('withdrawal-modal');
+        });
+
+        document.getElementById('close-withdrawal-modal').addEventListener('click', () => {
+            hideModal('withdrawal-modal');
+        });
+
+        document.getElementById('cancel-withdrawal').addEventListener('click', () => {
+            hideModal('withdrawal-modal');
+        });
+
+        document.getElementById('withdrawal-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            hideModal('withdrawal-modal');
+            showToast('تم إرسال طلب السحب بنجاح!');
+        });
+
+        // Settings Form
+        document.getElementById('settings-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('تم حفظ إعدادات المتجر بنجاح!');
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    hideModal(modal.id);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

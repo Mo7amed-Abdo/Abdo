@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phones - Trady</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Swiper.js for the image slider -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Custom Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        // Set up Tailwind dark mode
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dark body {
+            background-color: #111827;
+        }
+
+        .mobile-container {
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            /* Prevent modals from peeking out */
+        }
+
+        .text-xxs {
+            font-size: 0.65rem;
+            line-height: 1rem;
+        }
+
+        /* Class to prevent body scrolling when a modal is open */
+        .no-scroll {
+            overflow: hidden;
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body class="flex justify-center">
+
+    <!--desktop navbar-->
+    <nav id="side-menuDesktop"
+        class="absolute md:fixed top-0 left-0 w-3/4 max-w-xs md:w-64 bg-white shadow-l z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out dark:bg-gray-800 dark:border-r dark:border-gray-700 flex flex-col flex-shrink-0">
+        <div class="flex justify-between items-center p-4 border-b dark:border-gray-700">
+            <h1
+                class="text-3xl pl-2 font-bold bg-gradient-to-tr from-[#FFF687] to-[#F6416C] bg-clip-text text-transparent mb-1 pt-1">
+                Trady
+            </h1>
+        </div>
+        <div class="p-4 overflow-y-auto flex-grow custom-scrollbar">
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:block mb-6">
+                <h3 class="px-2 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Navigation</h3>
+                <ul class="space-y-1">
+                    <li><a href="../index.html"
+                            class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700"><i
+                                data-lucide="home" class="w-5 h-5 mr-3"></i>Home</a></li>
+                    <li><a href="../notifications.html"
+                            class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700"><i
+                                data-lucide="bell"
+                                class="w-5 h-5 mr-3 text-gray-500 dark:text-gray-400"></i>Notifications</a></li>
+                    <li><a href="../orders-page.html"
+                            class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700"><i
+                                data-lucide="clipboard-list"
+                                class="w-5 h-5 mr-3 text-gray-500 dark:text-gray-400"></i>Orders</a></li>
+                    <li><a href="#"
+                            class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700"><i
+                                data-lucide="message-square"
+                                class="w-5 h-5 mr-3 text-gray-500 dark:text-gray-400"></i>Messages</a></li>
+                    <li><a href="#"
+                            class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700"><i
+                                data-lucide="user" class="w-5 h-5 mr-3 text-gray-500 dark:text-gray-400"></i>Account</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- All Screens Menu Items -->
+            <div>
+                <h3 class="px-2 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Settings</h3>
+                <ul class="space-y-1">
+                    <li><a href="#"
+                            class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700"><i
+                                data-lucide="languages"
+                                class="w-5 h-5 mr-3 text-gray-500 dark:text-gray-400"></i>Language</a></li>
+                    <li><a href="#"
+                            class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700"><i
+                                data-lucide="wrench" class="w-5 h-5 mr-3 text-gray-500 dark:text-gray-400"></i>Technical
+                            Support</a></li>
+                    <li><a href="#"
+                            class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700"><i
+                                data-lucide="shield" class="w-5 h-5 mr-3 text-gray-500 dark:text-gray-400"></i>Privacy
+                            and
+                            Policies</a>
+                    </li>
+                    <li class="flex items-center justify-between p-2 text-gray-700 dark:text-gray-200">
+                        <div class="flex items-center"><i data-lucide="moon"
+                                class="w-5 h-5 mr-3 text-gray-500 dark:text-gray-400"></i>Dark Mode</div>
+                        <label for="dark-mode-toggle" class="inline-flex relative items-center cursor-pointer"><input
+                                type="checkbox" value="" id="dark-mode-toggle" class="sr-only peer">
+                            <div
+                                class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-rose-400">
+                            </div>
+                        </label>
+                    </li>
+                    <li><a href="#"
+                            class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-lg dark:text-gray-200 dark:hover:bg-gray-700"><i
+                                data-lucide="undo-2" class="w-5 h-5 mr-3 text-gray-500 dark:text-gray-400"></i>Return an
+                            Order</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class=" absolute md:relative top-0 left-0 w-3/4 max-w-xs md:w-64 bg-white shadow-l z-30 transform
+            -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out dark:bg-gray-800 dark:border-r
+            dark:border-gray-700 flex flex-col flex-shrink-0"></div>
+
+
+    <div class="mobile-container w-full relative pb-24 bg-gray-50 dark:bg-gray-900 overflow-hidden">
+        <!-- Overlay for modals -->
+        <div id="overlay" class="absolute inset-0 bg-black bg-opacity-40 z-40 hidden"></div>
+
+        <!-- Filter Modal -->
+        <div id="filter-modal-container"
+            class="fixed inset-0 md:left-64 z-50 hidden flex items-end md:items-center md:justify-center p-0 md:p-4 bg-black bg-opacity-50 transition-opacity duration-300 ease-in-out">
+
+            <div id="filter-modal"
+                class="w-full md:max-w-lg bg-white rounded-t-2xl md:rounded-2xl shadow-xl flex flex-col dark:bg-gray-800 max-h-[85vh] md:max-h-[90vh] transform transition-transform duration-300 ease-in-out translate-y-full md:translate-y-0 md:scale-95">
+                <!-- Modal Header -->
+                <div
+                    class="p-4 border-b dark:border-gray-700 flex justify-between items-center flex-shrink-0 bg-white dark:bg-gray-800 rounded-t-2xl">
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white">Filters</h2>
+                    <button id="close-filter-btn"><i data-lucide="x"
+                            class="w-6 h-6 text-gray-600 dark:text-gray-300"></i></button>
+                </div>
+                <!-- Scrollable Filter Options -->
+                <div class="flex-grow overflow-y-auto p-4 space-y-6">
+                    <!-- Brand Filter -->
+                    <div>
+                        <h3 class="font-semibold mb-2 dark:text-white">Brand</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center dark:text-gray-300"><input type="checkbox"
+                                    class="h-4 w-4 rounded border-gray-300 text-rose-600 focus:ring-rose-500"> <span
+                                    class="ml-2">Apple</span></label>
+                            <label class="flex items-center dark:text-gray-300"><input type="checkbox"
+                                    class="h-4 w-4 rounded border-gray-300 text-rose-600 focus:ring-rose-500"> <span
+                                    class="ml-2">Samsung</span></label>
+                            <label class="flex items-center dark:text-gray-300"><input type="checkbox"
+                                    class="h-4 w-4 rounded border-gray-300 text-rose-600 focus:ring-rose-500"> <span
+                                    class="ml-2">Nokia</span></label>
+                            <label class="flex items-center dark:text-gray-300"><input type="checkbox"
+                                    class="h-4 w-4 rounded border-gray-300 text-rose-600 focus:ring-rose-500"> <span
+                                    class="ml-2">Oppo</span></label>
+                        </div>
+                    </div>
+                    <!-- Price Range Filter -->
+                    <div>
+                        <h3 class="font-semibold mb-2 dark:text-white">Price Range</h3>
+                        <div class="flex items-center gap-2">
+                            <input type="number" placeholder="Min"
+                                class="w-full p-2 text-sm bg-gray-100 rounded-md border-2 border-transparent focus:outline-none focus:border-rose-300 focus:bg-white dark:bg-gray-700 dark:text-white">
+                            <span class="dark:text-white">-</span>
+                            <input type="number" placeholder="Max"
+                                class="w-full p-2 text-sm bg-gray-100 rounded-md border-2 border-transparent focus:outline-none focus:border-rose-300 focus:bg-white dark:bg-gray-700 dark:text-white">
+                        </div>
+                    </div>
+                    <!-- RAM Filter -->
+                    <div>
+                        <h3 class="font-semibold mb-2 dark:text-white">RAM</h3>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <label
+                                class="p-2 border rounded-md cursor-pointer has-[:checked]:bg-rose-50 has-[:checked]:border-rose-500 has-[:checked]:text-rose-600 dark:border-gray-600 dark:text-gray-300 dark:has-[:checked]:bg-rose-900/50">
+                                <input type="checkbox" class="sr-only"> 4 GB
+                            </label>
+                            <label
+                                class="p-2 border rounded-md cursor-pointer has-[:checked]:bg-rose-50 has-[:checked]:border-rose-500 has-[:checked]:text-rose-600 dark:border-gray-600 dark:text-gray-300 dark:has-[:checked]:bg-rose-900/50">
+                                <input type="checkbox" class="sr-only"> 8 GB
+                            </label>
+                            <label
+                                class="p-2 border rounded-md cursor-pointer has-[:checked]:bg-rose-50 has-[:checked]:border-rose-500 has-[:checked]:text-rose-600 dark:border-gray-600 dark:text-gray-300 dark:has-[:checked]:bg-rose-900/50">
+                                <input type="checkbox" class="sr-only"> 16 GB
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Storage Filter -->
+                    <div>
+                        <h3 class="font-semibold mb-2 dark:text-white">Storage</h3>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <label
+                                class="p-2 border rounded-md cursor-pointer has-[:checked]:bg-rose-50 has-[:checked]:border-rose-500 has-[:checked]:text-rose-600 dark:border-gray-600 dark:text-gray-300 dark:has-[:checked]:bg-rose-900/50">
+                                <input type="checkbox" class="sr-only"> 64 GB
+                            </label>
+                            <label
+                                class="p-2 border rounded-md cursor-pointer has-[:checked]:bg-rose-50 has-[:checked]:border-rose-500 has-[:checked]:text-rose-600 dark:border-gray-600 dark:text-gray-300 dark:has-[:checked]:bg-rose-900/50">
+                                <input type="checkbox" class="sr-only"> 128 GB
+                            </label>
+                            <label
+                                class="p-2 border rounded-md cursor-pointer has-[:checked]:bg-rose-50 has-[:checked]:border-rose-500 has-[:checked]:text-rose-600 dark:border-gray-600 dark:text-gray-300 dark:has-[:checked]:bg-rose-900/50">
+                                <input type="checkbox" class="sr-only"> 256 GB
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal Footer/Actions -->
+                <div
+                    class="p-4 border-t dark:border-gray-700 flex gap-4 flex-shrink-0 bg-white dark:bg-gray-800 rounded-b-2xl md:rounded-b-2xl">
+                    <button
+                        class="w-1/2 py-3 text-sm font-semibold text-gray-700 bg-gray-200 rounded-lg dark:bg-gray-600 dark:text-gray-200">Clear
+                        All</button>
+                    <button
+                        class="w-1/2 py-3 text-sm font-semibold text-white bg-gradient-to-r from-orange-400 to-[#F6416C] rounded-lg">Apply
+                        Filters</button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Sort By Modal -->
+        <div id="sort-modal-container"
+            class="fixed inset-0 md:left-64 z-50 hidden flex items-end md:items-center md:justify-center p-0 md:p-4 bg-black bg-opacity-50 transition-opacity duration-300 ease-in-out">
+            <div id="sort-modal"
+                class="w-full md:max-w-lg bg-white rounded-t-2xl md:rounded-2xl shadow-xl flex flex-col dark:bg-gray-800 transform transition-transform duration-300 ease-in-out translate-y-full md:translate-y-0 md:scale-95">
+                <div
+                    class="p-4 border-b dark:border-gray-700 flex justify-between items-center flex-shrink-0 bg-white dark:bg-gray-800 rounded-t-2xl">
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white">Sort By</h2>
+                    <button id="close-sort-btn"><i data-lucide="x"
+                            class="w-6 h-6 text-gray-600 dark:text-gray-300"></i></button>
+                </div>
+                <div class="p-4 space-y-2">
+                    <label
+                        class="flex items-center p-3 rounded-lg has-[:checked]:bg-gray-100 dark:text-gray-200 dark:has-[:checked]:bg-gray-700">
+                        <input type="radio" name="sort"
+                            class="h-4 w-4 text-rose-600 border-gray-300 focus:ring-rose-500">
+                        <span class="ml-3">Popularity</span>
+                    </label>
+                    <label
+                        class="flex items-center p-3 rounded-lg has-[:checked]:bg-gray-100 dark:text-gray-200 dark:has-[:checked]:bg-gray-700">
+                        <input type="radio" name="sort"
+                            class="h-4 w-4 text-rose-600 border-gray-300 focus:ring-rose-500" checked>
+                        <span class="ml-3">Newest</span>
+                    </label>
+                    <label
+                        class="flex items-center p-3 rounded-lg has-[:checked]:bg-gray-100 dark:text-gray-200 dark:has-[:checked]:bg-gray-700">
+                        <input type="radio" name="sort"
+                            class="h-4 w-4 text-rose-600 border-gray-300 focus:ring-rose-500">
+                        <span class="ml-3">Price: Low to High</span>
+                    </label>
+                    <label
+                        class="flex items-center p-3 rounded-lg has-[:checked]:bg-gray-100 dark:text-gray-200 dark:has-[:checked]:bg-gray-700">
+                        <input type="radio" name="sort"
+                            class="h-4 w-4 text-rose-600 border-gray-300 focus:ring-rose-500">
+                        <span class="ml-3">Price: High to Low</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Section -->
+        <header
+            class="flex items-center justify-between p-4 bg-gray-50 border-b border-gray-200 sticky top-0 z-5 dark:bg-gray-800 dark:border-gray-700">
+            <div class="flex items-center gap-4 md:hidden">
+                <a href="../index.html"><i data-lucide="arrow-left"
+                        class="w-6 h-6 text-yellow-300 dark:text-amber-100"></i></a>
+                <h1
+                    class="text-2xl font-bold bg-gradient-to-r from-[#FFF687] to-[#F6416C] to-[60%] bg-clip-text text-transparent">
+                    Phones</h1>
+            </div>
+
+
+            <div class="hidden md:flex">
+                <h1
+                    class="text-3xl ml-4 pb-2 font-bold bg-gradient-to-r from-[#FFF687] to-[#F6416C] to-[60%] bg-clip-text text-transparent">
+                    Phones</h1>
+            </div>
+
+
+            <div class="flex items-center gap-4 mr-4">
+                <i data-lucide="shopping-cart" class="w-7 h-7 text-rose-500 dark:text-rose-600"></i>
+            </div>
+        </header>
+
+        <main class="p-4 md:p-8">
+            <!-- Search and Filter Bar -->
+            <div class="flex items-center gap-2 mb-4">
+                <div class="relative flex-grow">
+                    <input type="text" placeholder="Search phones..."
+                        class="w-full py-2.5 pl-10 pr-4 text-sm text-gray-700 md:bg-gray-200 bg-gray-100 border-2 border-transparent rounded-lg focus:outline-none focus:border-rose-300 focus:bg-white dark:bg-gray-800 dark:text-gray-300 dark:focus:bg-gray-700">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                        <i data-lucide="search" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+                </div>
+                <button id="filter-btn"
+                    class="p-2.5 text-gray-700 md:bg-gray-200 bg-gray-100 rounded-lg dark:bg-gray-800 dark:text-gray-300">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                </button>
+                <button id="sort-btn"
+                    class="p-2.5 text-gray-700 md:bg-gray-200 bg-gray-100 rounded-lg dark:bg-gray-800 dark:text-gray-300">
+                    <i data-lucide="arrow-up-down" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Best Sellers Section -->
+            <div class="mb-8 overflow-hidden">
+                <h2
+                    class="mb-4 text-2xl font-bold bg-gradient-to-tr from-[#FFF687] to-[#F6416C] to-[60%] bg-clip-text text-transparent">
+                    Best sellers</h2>
+                <div class="swiper-container best-sellers-swiper">
+                    <div class="swiper-wrapper">
+                        <!-- Product Card 1 -->
+                        <div class="swiper-slide" onclick="window.location.href='../product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 2 -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 3 -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 4 -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 5 -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product Card -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Products Section -->
+            <div class="overflow-hidden">
+                <h2
+                    class="mb-4 text-2xl font-bold bg-gradient-to-tr from-[#FFF687] to-[#F6416C] to-[60%] bg-clip-text text-transparent">
+                    Featured Products</h2>
+                <div class="swiper-container featured-products-swiper">
+                    <div class="swiper-wrapper">
+                        <!-- Featured Product 1 -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Featured Product 2 -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Featured Product 3 -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Featured Product 4 -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Featured Product 5 -->
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" onclick="window.location.href='product-details.html'">
+                            <div class="p-3 md:p-5 bg-gray-100 rounded-xl dark:bg-gray-800 md:hover:cursor-pointer">
+                                <div
+                                    class="flex items-center justify-center h-24 md:h-32 mb-2 font-semibold text-gray-500 bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-400">
+                                    THE IMAGE
+                                </div>
+                                <h3
+                                    class="mb-1 font-semibold text-gray-800 truncate dark:text-white text-sm md:text-lg">
+                                    Product Name One
+                                </h3>
+                                <div class="flex items-center mb-2">
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-yellow-500 fill-current"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                    <i data-lucide="star"
+                                        class="w-4 h-4 md:w-5 md:h-5 text-gray-300 fill-current dark:text-gray-600"></i>
+                                </div>
+                                <div class="text-xxs md:text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <p class="flex items-center justify-between">
+                                        <span>Factory: 780$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>39k EGP</span>
+                                    </p>
+                                    <p class="flex items-center justify-between">
+                                        <span>Supplier: 900$</span>
+                                        <i data-lucide="arrow-right-left" class="w-3 h-3 md:w-4 md:h-4"></i>
+                                        <span>45k EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <footer
+            class="fixed md:hidden bottom-0 left-0 right-0 max-w-[420px] mx-auto bg-white border-t border-gray-200 z-10 dark:bg-gray-800 dark:border-gray-700">
+            <div class="flex items-center py-3 px-2">
+                <a href="#" class="flex flex-col items-center w-1/5 gap-1 text-gray-500 dark:text-gray-400">
+                    <i data-lucide="bell" class="w-6 h-6"></i>
+                    <span class="text-xs">Notifications</span>
+                </a>
+                <a href="#" class="flex flex-col items-center w-1/5 gap-1 text-gray-500 dark:text-gray-400">
+                    <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                    <span class="text-xs">Orders</span>
+                </a>
+                <a href="../index.html" class="flex flex-col items-center w-1/5 gap-1 text-gray-500 dark:text-gray-400">
+                    <i data-lucide="home" class="w-6 h-6"></i>
+                    <span class="text-xs">Home</span>
+                </a>
+
+                <a href="#" class="flex flex-col items-center w-1/5 gap-1 text-gray-500 dark:text-gray-400">
+                    <i data-lucide="message-square" class="w-6 h-6"></i>
+                    <span class="text-xs">Messages</span>
+                </a>
+                <a href="#" class="flex flex-col items-center w-1/5 gap-1 text-gray-500 dark:text-gray-400">
+                    <i data-lucide="user" class="w-6 h-6"></i>
+                    <span class="text-xs">Account</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // --- Dark Mode Logic ---
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const html = document.documentElement;
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            html.classList.add('dark');
+            if (darkModeToggle) darkModeToggle.checked = true;
+        }
+
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('change', () => {
+                if (darkModeToggle.checked) {
+                    html.classList.add('dark');
+                    localStorage.setItem('darkMode', 'enabled');
+                } else {
+                    html.classList.remove('dark');
+                    localStorage.setItem('darkMode', 'disabled');
+                }
+            });
+        }
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- Swiper Initializations ---
+        new Swiper('.best-sellers-swiper', {
+            slidesPerView: 2.2,
+            spaceBetween: 16,
+            freeMode: true,
+            breakpoints: {
+                640: { slidesPerView: 2.7 },
+                768: { slidesPerView: 3.2 },
+                1024: { slidesPerView: 4.7 },
+            },
+        });
+
+        new Swiper('.featured-products-swiper', {
+            slidesPerView: 2.2,
+            spaceBetween: 16,
+            freeMode: true,
+            breakpoints: {
+                640: { slidesPerView: 2.7 },
+                768: { slidesPerView: 3.2 },
+                1024: { slidesPerView: 4.7 },
+            },
+        });
+
+
+        // --- RESPONSIVE Filter & Sort Modals Logic ---
+        const filterBtn = document.getElementById('filter-btn');
+        const sortBtn = document.getElementById('sort-btn');
+
+        // Filter Modal elements
+        const filterModalContainer = document.getElementById('filter-modal-container');
+        const filterModalPanel = document.getElementById('filter-modal');
+        const closeFilterBtn = document.getElementById('close-filter-btn');
+
+        // Sort Modal elements
+        const sortModalContainer = document.getElementById('sort-modal-container');
+        const sortModalPanel = document.getElementById('sort-modal');
+        const closeSortBtn = document.getElementById('close-sort-btn');
+
+        // --- Reusable Modal Functions ---
+        function openModal(container, panel) {
+            container.classList.remove('hidden');
+            // We use a short timeout to allow the display property to change, so the transition works.
+            setTimeout(() => {
+                container.classList.add('opacity-100');
+                // This handles both the mobile slide-up and the desktop pop-up
+                panel.classList.remove('translate-y-full', 'md:scale-95');
+                panel.classList.add('translate-y-0', 'md:scale-100');
+            }, 7);
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeModal(container, panel) {
+            container.classList.remove('opacity-100');
+            // This handles both the mobile slide-down and the desktop pop-out
+            panel.classList.add('translate-y-full');
+            panel.classList.add('md:scale-95');
+            panel.classList.remove('md:scale-100');
+
+            // Wait for the animation to finish before hiding the container
+            setTimeout(() => {
+                container.classList.add('hidden');
+                // Reset mobile translate for next open
+                panel.classList.remove('translate-y-0');
+            }, 10);
+            document.body.classList.remove('no-scroll');
+        }
+
+        // --- Event Listeners ---
+
+        // Filter Modal
+        if (filterBtn) {
+            filterBtn.addEventListener('click', () => openModal(filterModalContainer, filterModalPanel));
+            closeFilterBtn.addEventListener('click', () => closeModal(filterModalContainer, filterModalPanel));
+            filterModalContainer.addEventListener('click', (event) => {
+                if (event.target === filterModalContainer) {
+                    closeModal(filterModalContainer, filterModalPanel);
+                }
+            });
+        }
+
+        // Sort Modal
+        if (sortBtn) {
+            sortBtn.addEventListener('click', () => openModal(sortModalContainer, sortModalPanel));
+            closeSortBtn.addEventListener('click', () => closeModal(sortModalContainer, sortModalPanel));
+            sortModalContainer.addEventListener('click', (event) => {
+                if (event.target === sortModalContainer) {
+                    closeModal(sortModalContainer, sortModalPanel);
+                }
+            });
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>
